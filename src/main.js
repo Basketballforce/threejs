@@ -193,7 +193,7 @@ const bubbleMaterial = new THREE.PointsMaterial({
 const bubblePoints = new THREE.Points(bubbleGeometry, bubbleMaterial);
 
 const loader = new GLTFLoader();
-loader.load('/potion.glb', (gltf) => {
+loader.load('./potion.glb', (gltf) => {
   potionModel = gltf.scene;
 
   potionModel.traverse((child) => {
