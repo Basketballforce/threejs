@@ -74,6 +74,22 @@ const runeButtons = document.querySelectorAll('.rune-btn');
 const muteBtn = document.getElementById('mute-btn');
 const resetBtn = document.getElementById('reset-btn');
 
+const hudToggleBtn = document.getElementById('hud-toggle');
+
+function toggleCompactHud() {
+  if (!hudBox || !hudToggleBtn) return;
+  const isCompact = hudBox.classList.toggle('compact');
+  hudToggleBtn.textContent = isCompact ? '+' : '−';
+  hudToggleBtn.title = isCompact ? 'Expand HUD [H]' : 'Minimize HUD [H]';
+}
+
+if (hudToggleBtn) {
+  hudToggleBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleCompactHud();
+  });
+}
+
 function handleMuteToggle() {
   const muted = toggleMute();
   if (muteBtn) {
@@ -166,6 +182,7 @@ window.addEventListener('keydown', (event) => {
   if (key === 'r') focusCameraOn('overview');
   else if (key === 'm') handleMuteToggle();
   else if (['1', '2', '3', '4'].includes(key)) selectPotion(Number(key) - 1);
+  else if (key === 'h') toggleCompactHud();
 });
 
 // --- Pointer Interaction (Hover, Focus & Drag-to-Spin) ---

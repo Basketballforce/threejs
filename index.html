@@ -1,47 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alchemist's Potion</title>
 
-    <!-- Custom SVG Potion Favicon -->
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
-    <link rel="stylesheet" href="./src/style.css">
-    
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link
-      href="https://googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <button id="reset-btn" class="top-btn" type="button" title="Press R to reset camera">
-      Reset View [R]
-    </button>
-    <button id="mute-btn" class="top-btn" type="button">Sound: On [M]</button>
-    
-    <div id="controls-tooltip" aria-label="Camera controls guide">
-      <span class="desktop-controls">Drag to Orbit &bull; Scroll to Zoom &bull; Right-Drag to Pan</span>
-      <span class="mobile-controls">1-Finger Drag to Orbit &bull; Pinch to Zoom</span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alchemist's Potion</title>
+
+  <!-- Custom SVG Potion Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link rel="stylesheet" href="./src/style.css">
+
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link
+    href="https://googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <button id="reset-btn" class="top-btn" type="button" title="Press R to reset camera">
+    Reset View [R]
+  </button>
+  <button id="mute-btn" class="top-btn" type="button">Sound: On [M]</button>
+
+  <div id="controls-tooltip" aria-label="Camera controls guide">
+    <span class="desktop-controls">Drag to Orbit &bull; Scroll to Zoom &bull; Right-Drag to Pan</span>
+    <span class="mobile-controls">1-Finger Drag to Orbit &bull; Pinch to Zoom</span>
+  </div>
+
+  <div id="potion-hud">
+    <div id="hud-shimmer"></div>
+    <button id="hud-toggle" type="button" title="Toggle Compact HUD [H]" aria-label="Toggle Compact HUD">−</button>
+    <h1 id="potion-title">Draught of Verdant Life</h1>
+    <p id="potion-subtitle">Restores vitality &amp; mends mortal wounds</p>
+    <div id="rune-selector">
+      <button class="rune-btn active" data-index="0">ᛟ</button>
+      <button class="rune-btn" data-index="1">ᛉ</button>
+      <button class="rune-btn" data-index="2">ᚦ</button>
+      <button class="rune-btn" data-index="3">ᛊ</button>
     </div>
+    <div id="potion-hint">Click Flask, Tome, or Astrolabe to Inspect</div>
+  </div>
 
-    <div id="potion-hud">
-      <div id="hud-shimmer"></div>
-      <h1 id="potion-title">Draught of Verdant Life</h1>
-      <p id="potion-subtitle">Restores vitality &amp; mends mortal wounds</p>
+  <script type="module" src="/src/main.js"></script>
+</body>
 
-      <div id="rune-selector">
-        <button class="rune-btn active" data-index="0" style="--rune-color: #00ff88" title="Draught of Verdant Life">ᛟ</button>
-        <button class="rune-btn" data-index="1" style="--rune-color: #d05ce3" title="Essence of the Void">ᛉ</button>
-        <button class="rune-btn" data-index="2" style="--rune-color: #ff2a5f" title="Crimson Dragon's Blood">ᚦ</button>
-        <button class="rune-btn" data-index="3" style="--rune-color: #ffb830" title="Sunfire Elixir">ᛊ</button>
-      </div>
-
-      <div id="potion-hint">Tap flask or select rune to transmute</div>
-    </div>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
 </html>
