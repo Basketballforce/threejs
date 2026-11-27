@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alchemist's Potion</title>
+
+    <!-- Custom SVG Potion Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+    
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-C0kGwQ5I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6dNIeS6.css">
+  </head>
+  <body>
+    <button id="reset-btn" class="top-btn" type="button" title="Press R to reset camera">
+      Reset View [R]
+    </button>
+    <button id="mute-btn" class="top-btn" type="button">Sound: On</button>
+
+    <div id="potion-hud">
+      <div id="hud-shimmer"></div>
+      <h1 id="potion-title">Draught of Verdant Life</h1>
+      <p id="potion-subtitle">Restores vitality &amp; mends mortal wounds</p>
+
+      <div id="rune-selector">
+        <button class="rune-btn active" data-index="0" style="--rune-color: #00ff88" title="Draught of Verdant Life">ᛟ</button>
+        <button class="rune-btn" data-index="1" style="--rune-color: #d05ce3" title="Essence of the Void">ᛉ</button>
+        <button class="rune-btn" data-index="2" style="--rune-color: #ff2a5f" title="Crimson Dragon's Blood">ᚦ</button>
+        <button class="rune-btn" data-index="3" style="--rune-color: #ffb830" title="Sunfire Elixir">ᛊ</button>
+      </div>
+
+      <div id="potion-hint">Tap flask or select rune to transmute</div>
+    </div>
+
+  </body>
+</html>
