@@ -53,10 +53,10 @@ html,
 
       @keyframes hudFloat {
         0%, 100% {
-          transform: translateX(-50%) translateY(0px);
+          translate: -50% 0px;
         }
         50% {
-          transform: translateX(-50%) translateY(-5px);
+          translate: -50% -6px;
         }
       }
 
@@ -87,7 +87,7 @@ html,
         position: fixed;
         bottom: 28px;
         left: 50%;
-        transform: translateX(-50%);
+        translate: -50% 0px;
         box-sizing: border-box;
         width: max-content;
         max-width: calc(100vw - 32px);
@@ -103,7 +103,7 @@ html,
           rgba(12, 12, 16, 0.94) 100%
         );
         box-shadow: 0 0 24px rgba(0, 255, 136, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.05);
-        animation: hudFloat 3.14s ease-in-out infinite;
+        animation: hudFloat 3.2s ease-in-out infinite;
         transition: border-color 0.4s ease, box-shadow 0.4s ease, filter 0.3s ease;
       }
 
@@ -179,7 +179,7 @@ html,
       #potion-hud.transmute #potion-subtitle {
         animation: textReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
-
+      
       /* Direct Potion Selector Rune Bar */
       #rune-selector {
         display: flex;
@@ -191,29 +191,43 @@ html,
       .rune-btn {
         width: 34px;
         height: 34px;
+        padding: 0;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         background: rgba(20, 20, 26, 0.9);
-        color: var(--rune-color);
         font-family: 'Cinzel', Georgia, serif;
         font-size: 0.95rem;
+        line-height: 1;
         cursor: pointer;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
       }
 
+      .rune-btn[data-index="0"] {
+        color: #00ff88;
+      }
+      .rune-btn[data-index="1"] {
+        color: #d05ce3;
+      }
+      .rune-btn[data-index="2"] {
+        color: #ff2a5f;
+      }
+      .rune-btn[data-index="3"] {
+        color: #ffb830;
+      }
+
       .rune-btn:hover {
         transform: scale(1.15);
-        border-color: var(--rune-color);
-        box-shadow: 0 0 12px var(--rune-color);
+        border-color: currentColor;
+        box-shadow: 0 0 12px currentColor;
       }
 
       .rune-btn.active {
-        border-color: var(--rune-color);
+        border-color: currentColor;
         background: rgba(255, 255, 255, 0.08);
-        box-shadow: 0 0 14px var(--rune-color), inset 0 0 8px var(--rune-color);
+        box-shadow: 0 0 14px currentColor, inset 0 0 8px currentColor;
         transform: scale(1.12);
       }
 
