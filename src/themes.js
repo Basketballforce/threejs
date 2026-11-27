@@ -1,0 +1,83 @@
+import * as THREE from 'three';
+
+export const POTION_THEMES = [
+  {
+    name: 'Draught of Verdant Life',
+    subtitle: 'Restores vitality & mends mortal wounds',
+    bookTitle: 'Codex of Sylvan Renewal',
+    bookSubtitle: 'Chapter I • Rites of Growth & Vitality',
+    astroTitle: 'Conjunction of the Verdant Sphere',
+    astroSubtitle: 'Celestial Alignment • Vernal Equinox Ascendant',
+    cssColor: '#00ff88',
+    liquid: 0x00ff88,
+    intensity: 0.85,
+    outerIntensity: 0.92,
+    lightIntensity: 0.85,
+    particle: [0.39, 0.72, 0.50],
+    chimeNotes: [523.25, 659.25, 783.99, 1046.5],
+  },
+  {
+    name: 'Essence of the Void',
+    subtitle: 'Awakens forbidden arcane sight',
+    bookTitle: 'Grimoire of the Astral Rift',
+    bookSubtitle: 'Chapter II • Glyphs of Starlight & Scrying',
+    astroTitle: 'Orrery of the Abyssal Eclipse',
+    astroSubtitle: 'Celestial Alignment • Umbral Zenith in Retrograde',
+    cssColor: '#d05ce3',
+    liquid: 0xd05ce3,
+    intensity: 2.15,
+    outerIntensity: 2.50,
+    lightIntensity: 1.76,
+    particle: [3.6, 1.84, 4.16],
+    chimeNotes: [440.0, 523.25, 659.25, 830.61],
+  },
+  {
+    name: 'Crimson Dragon’s Blood',
+    subtitle: 'Grants fury & unyielding strength',
+    bookTitle: 'Tome of Draconic Pyromancy',
+    bookSubtitle: 'Chapter III • Incantations of Wyrmfire',
+    astroTitle: 'Armillary of the Wyrm Star',
+    astroSubtitle: 'Celestial Alignment • Crimson Perihelion Surge',
+    cssColor: '#ff2a5f',
+    liquid: 0xff2a5f,
+    intensity: 2.15,
+    outerIntensity: 2.72,
+    lightIntensity: 2.40,
+    particle: [5.2, 1.76, 2.4],
+    chimeNotes: [392.0, 466.16, 587.33, 783.99],
+  },
+  {
+    name: 'Sunfire Elixir',
+    subtitle: 'Wards against shadow & frost',
+    bookTitle: 'Scrolls of the Solar Dawn',
+    bookSubtitle: 'Chapter IV • Wards of Radiant Aegis',
+    astroTitle: 'Astrolabe of the Golden Solstice',
+    astroSubtitle: 'Celestial Alignment • Solar Meridian at High Noon',
+    cssColor: '#ffb830',
+    liquid: 0xffb830,
+    intensity: 0.95,
+    outerIntensity: 1.04,
+    lightIntensity: 1.1,
+    particle: [2.1, 1.6, 0.9],
+    chimeNotes: [587.33, 739.99, 880.0, 1174.66],
+  },
+];
+
+export const CAMERA_VIEWS = {
+  overview: {
+    pos: new THREE.Vector3(0, 2.25, 5.3),
+    target: new THREE.Vector3(0, 0.35, 0),
+  },
+  potion: {
+    pos: new THREE.Vector3(1.2, 1.15, 4.15),
+    target: new THREE.Vector3(1.2, 0.52, 0),
+  },
+  book: {
+    pos: new THREE.Vector3(-1.25, 1.65, 2.2),
+    target: new THREE.Vector3(-1.25, -0.22, 0.05),
+  },
+  astrolabe: {
+    pos: new THREE.Vector3(0, 1.35, 1.85),
+    target: new THREE.Vector3(0, 0.65, -0.58),
+  },
+};
