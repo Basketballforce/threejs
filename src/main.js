@@ -62,9 +62,9 @@ const potionThemes = [
     subtitle: 'Restores vitality & mends mortal wounds',
     cssColor: '#00ff88',
     liquid: 0x00ff88,
-    intensity: 1.05,
-    outerIntensity: 0.46,
-    particle: [1.1, 2.0, 1.5],
+    intensity: 0.72,              
+    outerIntensity: 0.92,
+    particle: [0.39, 0.72, 0.50], 
     chimeNotes: [523.25, 659.25, 783.99, 1046.5],
   },
   {
@@ -118,12 +118,16 @@ const runeButtons = document.querySelectorAll('.rune-btn');
 const muteBtn = document.getElementById('mute-btn');
 const resetBtn = document.getElementById('reset-btn');
 
-if (muteBtn) {
-  muteBtn.addEventListener('click', () => {
-    const muted = toggleMute();
-    muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+function handleMuteToggle() {
+  const muted = toggleMute();
+  if (muteBtn) {
+    muteBtn.textContent = muted ? 'Sound: Off [M]' : 'Sound: On [M]';
     muteBtn.classList.toggle('muted', muted);
-  });
+  }
+}
+
+if (muteBtn) {
+  muteBtn.addEventListener('click', handleMuteToggle);
 }
 
 function updateHud(theme, index) {
@@ -276,8 +280,13 @@ if (resetBtn) {
 }
 
 window.addEventListener('keydown', (event) => {
-  if (event.key === 'r' || event.key === 'R') {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+  const key = event.key.toLowerCase();
+  if (key === 'r') {
     triggerCameraReset();
+  } else if (key === 'm') {
+    handleMuteToggle();
   }
 });
 
@@ -435,8 +444,8 @@ isHovered = hits.length > 0;
 document.body.style.cursor = isHovered ? 'pointer' : 'default';
 if (hudBox) hudBox.classList.toggle('attuned', isHovered);
 // Smoothly adjust spin speed and float height
-const targetSpin = isHovered ? 2.2 : 0.5;
-potionModel.rotation.y += targetSpin * delta;
+// const targetSpin = isHovered ? 2.2 : 0.5;
+potionModel.rotation.y += 0.5 * delta; // targetSpin replaced with 0.5
 potionModel.position.y = potionBaseY + Math.sin(elapsed * 2) * 0.07;
 if (liquidMaterial) {
 const baseIntensity = potionThemes.at(currentThemeIndex).intensity;
@@ -449,7 +458,7 @@ targetIntensity,
 }
 // Sloshing liquid wave displacement
 if (liquidMesh && liquidBasePositions) {
-const targetSlosh = isHovered ? 0.55 : 0.22;
+const targetSlosh = isHovered ? 0.80 : 0.50;
 sloshEnergy = THREE.MathUtils.lerp(sloshEnergy, targetSlosh, 0.04);
 const posAttr = liquidMesh.geometry.attributes.position;
 for (let i = 0; i < posAttr.count; i++) {
